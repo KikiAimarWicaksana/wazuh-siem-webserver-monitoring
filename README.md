@@ -1,5 +1,77 @@
-"# End-to-End-Security-Monitoring-Hardening-for-Production-Web-Servers" 
-"# wazuh-siem-webserver-monitoring" 
-"# wazuh-siem-webserver-monitoring" 
-"# wazuh-siem-webserver-monitoring" 
-"# wazuh-siem-webserver-monitoring" 
+# End-to-End Security Monitoring & Hardening for Production Web Servers (Wazuh SIEM)
+
+![Wazuh](https://img.shields.io/badge/SIEM-Wazuh-0078D4?style=flat-square&logo=wazuh&logoColor=white)
+![Ubuntu](https://img.shields.io/badge/OS-Ubuntu_Server-E95420?style=flat-square&logo=ubuntu&logoColor=white)
+![ClamAV](https://img.shields.io/badge/AV-ClamAV-2E7D32?style=flat-square)
+![Status](https://img.shields.io/badge/Version-v1.0_Core_Monitoring-success?style=flat-square)
+
+## Executive Summary & Problem Statement
+
+**Problem Statement:**
+Public-facing web servers are prime targets for multi-layered attacks—ranging from OS/service misconfigurations and unpatched software vulnerabilities to unauthorized file modifications (web defacement) and malicious file uploads (web shells). Without centralized visibility, real-time integrity checks, and structured raw log retention, security teams face high alert blind spots and lack sufficient forensic evidence during post-incident investigations.
+
+**Solution:**
+This project implements a modular, end-to-end **Security Operations (SecOps) monitoring and hardening architecture** for a Linux Web Server using **Wazuh SIEM**. The deployment combines automated compliance auditing (SCA), continuous CVE vulnerability correlation, real-time File Integrity Monitoring (FIM) integrated with ClamAV malware scanning, and JSON-only forensic log archiving (`archives.json`) optimized for disk efficiency.
+
+---
+
+## System Architecture
+
+![Architecture Topology](architecture/topology.png)
+
+### Data Flow & Defense Layers
+1. **Preventive Hardening & Vulnerability Management:**
+   * **Security Configuration Assessment (SCA):** Audits the Ubuntu Web Server against CIS Benchmarks to remediate insecure SSH, kernel, and service configurations prior to exposure.
+   * **Vulnerability Detector:** Continuously correlates installed system packages and web server dependencies against Wazuh's CVE feeds.
+2. **Real-Time Threat & Malware Detection:**
+   * **File Integrity Monitoring (FIM):** Monitors critical web directories (`/var/www/html`, `/var/www/uploads`) and configuration files (`/etc/nginx` or `/etc/apache2`) in real time using `inotify`.
+   * **ClamAV Integration:** Automatically triggers malware scanning on newly uploaded or modified files, forwarding infected file alerts directly to the Wazuh Manager.
+3. **Centralized Telemetry & Forensic Retention:**
+   * **Encrypted Log Ingestion:** Wazuh Agent forwards FIM, ClamAV, SCA, and web/system logs over encrypted TCP (Port 1514).
+   * **Wazuh Archives (JSON-Only):** Configured to retain all raw non-alert events in `archives.json` (with plain-text archives disabled to conserve storage) for compliance auditing and incident forensics.
+
+---
+
+## Tech Stack & Lab Environment
+
+| Component | Role | Specification / Version |
+| :--- | :--- | :--- |
+| **Wazuh SIEM Server** | Manager, Indexer & Dashboard | Ubuntu Server (All-in-One Deployment) |
+| **Target Web Server** | Monitored Production Asset | Ubuntu Server + Nginx / Apache + Wazuh Agent |
+| **Antivirus Engine** | Automated Malware & Web Shell Scan | ClamAV (`clamd` / `clamscan` integration) |
+| **Telemetry & Parsing** | Endpoint Monitoring & Log Format | `inotify` (FIM), CIS Policies (SCA), JSON Logging |
+
+---
+
+## Project Modules & Documentation
+
+Detailed step-by-step configurations, tuning notes, and verification evidence are organized into modular guides:
+
+* **[Module 01: System Hardening (SCA) & Vulnerability Detection](docs/01-hardening-sca-vuln.md)**
+  * *Focus:* CIS Benchmark remediation, baseline score improvement, and CVE prioritization.
+* **[Module 02: Real-Time FIM & ClamAV Malware Defense](docs/02-fim-clamav-defense.md)**
+  * *Focus:* Monitoring `/var/www` directories, automated malware scanning on uploads, and alert verification.
+* **[Module 03: Log Retention & Wazuh Archives Optimization](docs/03-log-retention-archives.md)**
+  * *Focus:* Enabling `archives.json` for raw forensic logs while disabling redundant `.log` files to save disk space.
+* **[Module 04: Custom Detection Rules & Attack Simulation](docs/04-custom-detection-rules.md)** *(Planned — v1.1)*
+  * *Focus:* Custom XML decoders/rules for web shell uploads, SQLi/brute-force attempts, and MITRE ATT&CK mapping.
+
+---
+
+## Repository Structure
+
+```text
+wazuh-siem-webserver-monitoring/
+├── README.md                        # Project overview, architecture & module index
+├── CHANGELOG.md                     # Version history & feature upgrades
+├── architecture/
+│   ├── topology.drawio              # Editable Draw.io architecture source
+│   └── topology.png                 # Exported system architecture diagram
+├── configs/
+│   ├── agent-ossec.conf             # Sanitised Wazuh Agent config (FIM & logcollector)
+│   └── manager-ossec.conf           # Sanitised Wazuh Manager config (Archives, Vuln, SCA)
+├── docs/
+│   ├── 01-hardening-sca-vuln.md
+│   ├── 02-fim-clamav-defense.md
+│   └── 03-log-retention-archives.md
+└── evidence/                        # Dashboard screenshots & raw JSON log samples
