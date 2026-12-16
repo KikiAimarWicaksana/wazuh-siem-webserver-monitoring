@@ -8,11 +8,10 @@
 ## Executive Summary & Problem Statement
 
 **Problem Statement:**
-Public-facing web servers are prime targets for multi-layered attacks—ranging from OS/service misconfigurations and unpatched software vulnerabilities to unauthorized file modifications (web defacement) and malicious file uploads (web shells). Without centralized visibility, real-time integrity checks, and structured raw log retention, security teams face high alert blind spots and lack sufficient forensic evidence during post-incident investigations.
+Public-facing web servers are prime targets for multi-layered attacks—ranging from OS/service misconfigurations and unpatched package vulnerabilities to HTTP injection attacks (SQLi, Path Traversal), unauthorized file modifications (web defacement), and malicious file uploads (web shells). Without centralized visibility, kernel-level file auditing, and automated containment mechanisms, security teams face high alert blind spots, slow incident response, and fragmented forensic telemetry.
 
 **Solution:**
-This project implements a modular, end-to-end **Security Operations (SecOps) monitoring and hardening architecture** for a Linux Web Server using **Wazuh SIEM**. The deployment combines automated compliance auditing (SCA), continuous CVE vulnerability correlation, real-time File Integrity Monitoring (FIM) integrated with ClamAV malware scanning, and JSON-only forensic log archiving (`archives.json`) optimized for disk efficiency.
-
+This project implements a modular, end-to-end **Security Operations (SecOps) monitoring and hardening architecture** for a production-style Linux Web Server (`Ubuntu-Server-01` running Ubuntu 26.04.1 LTS and Nginx) using **Wazuh v5.0.0 SIEM**. Built for iterative releases, the core deployment (`v1.0`) combines automated compliance auditing (CIS Benchmark SCA), continuous CVE vulnerability correlation, kernel-audited File Integrity Monitoring (`whodata`) paired with automated ClamAV quarantine (`inotifywait` + `clamdscan`), and Nginx attack log triage indexed under the **Elastic Common Schema (ECS)**.
 ---
 
 ## System Architecture
