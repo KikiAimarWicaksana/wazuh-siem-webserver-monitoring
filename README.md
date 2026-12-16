@@ -12,6 +12,7 @@ Public-facing web servers are prime targets for multi-layered attacks—ranging 
 
 **Solution:**
 This project implements a modular, end-to-end **Security Operations (SecOps) monitoring and hardening architecture** for a production-style Linux Web Server (`Ubuntu-Server-01` running Ubuntu 26.04.1 LTS and Nginx) using **Wazuh v5.0.0 SIEM**. Built for iterative releases, the core deployment (`v1.0`) combines automated compliance auditing (CIS Benchmark SCA), continuous CVE vulnerability correlation, kernel-audited File Integrity Monitoring (`whodata`) paired with automated ClamAV quarantine (`inotifywait` + `clamdscan`), and Nginx attack log triage indexed under the **Elastic Common Schema (ECS)**.
+
 ---
 
 ## System Architecture
