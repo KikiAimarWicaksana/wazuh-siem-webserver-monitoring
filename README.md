@@ -1,77 +1,32 @@
-# End-to-End Security Monitoring & Hardening for Production Web Servers (Wazuh SIEM)
+# 🛡️ Wazuh v5.0.0 Endpoint Security & SOC Detection Lab
 
-![Wazuh](https://img.shields.io/badge/SIEM-Wazuh-0078D4?style=flat-square&logo=wazuh&logoColor=white)
-![Ubuntu](https://img.shields.io/badge/OS-Ubuntu_Server-E95420?style=flat-square&logo=ubuntu&logoColor=white)
-![ClamAV](https://img.shields.io/badge/AV-ClamAV-2E7D32?style=flat-square)
-![Status](https://img.shields.io/badge/Version-v1.0_Core_Monitoring-success?style=flat-square)
+![Wazuh Version](https://img.shields.io/badge/Wazuh-v5.0.0-005571?style=flat-square&logo=wazuh)
+![Target OS](https://img.shields.io/badge/Ubuntu_Server-26.04_LTS-E95420?style=flat-square&logo=ubuntu)
+![Schema](https://img.shields.io/badge/Data_Schema-ECS-005571?style=flat-square)
+![Focus](https://img.shields.io/badge/Role-SOC_Analyst_%7C_Blue_Team-blue?style=flat-square)
 
-## Executive Summary & Problem Statement
+## 📌 Overview
 
-**Problem Statement:**
-Public-facing web servers are prime targets for multi-layered attacks—ranging from OS/service misconfigurations and unpatched software vulnerabilities to unauthorized file modifications (web defacement) and malicious file uploads (web shells). Without centralized visibility, real-time integrity checks, and structured raw log retention, security teams face high alert blind spots and lack sufficient forensic evidence during post-incident investigations.
+Repositori ini mendokumentasikan pembangunan dan pengujian lab **Security Operations Center (SOC)** dan **Endpoint Detection & Response (EDR)** menggunakan **Wazuh v5.0.0** pada lingkungan **Ubuntu Server 26.04 LTS (`Resolute Raccoon`)**. 
 
-**Solution:**
-This project implements a modular, end-to-end **Security Operations (SecOps) monitoring and hardening architecture** for a Linux Web Server using **Wazuh SIEM**. The deployment combines automated compliance auditing (SCA), continuous CVE vulnerability correlation, real-time File Integrity Monitoring (FIM) integrated with ClamAV malware scanning, and JSON-only forensic log archiving (`archives.json`) optimized for disk efficiency.
+Berbeda dengan seri Wazuh v4.x, versi **5.0.0** mengadopsi **Elastic Common Schema (ECS)** secara penuh dan memindahkan penyimpanan telemetri ke indeks terstruktur OpenSearch (`wazuh-events-v5*`). Lab ini berfokus pada alur kerja *triage* SOC L1–L2 yang realistis: mulai dari *system hardening*, deteksi anomali integritas file berbasis `auditd` (`whodata`), respons karantina malware otomatis, hingga investigasi serangan aplikasi web.
 
 ---
 
-## System Architecture
+## 🏗️ Lab Architecture
 
-![Architecture Topology](architecture/topology.png)
-
-### Data Flow & Defense Layers
-1. **Preventive Hardening & Vulnerability Management:**
-   * **Security Configuration Assessment (SCA):** Audits the Ubuntu Web Server against CIS Benchmarks to remediate insecure SSH, kernel, and service configurations prior to exposure.
-   * **Vulnerability Detector:** Continuously correlates installed system packages and web server dependencies against Wazuh's CVE feeds.
-2. **Real-Time Threat & Malware Detection:**
-   * **File Integrity Monitoring (FIM):** Monitors critical web directories (`/var/www/html`, `/var/www/uploads`) and configuration files (`/etc/nginx` or `/etc/apache2`) in real time using `inotify`.
-   * **ClamAV Integration:** Automatically triggers malware scanning on newly uploaded or modified files, forwarding infected file alerts directly to the Wazuh Manager.
-3. **Centralized Telemetry & Forensic Retention:**
-   * **Encrypted Log Ingestion:** Wazuh Agent forwards FIM, ClamAV, SCA, and web/system logs over encrypted TCP (Port 1514).
-   * **Wazuh Archives (JSON-Only):** Configured to retain all raw non-alert events in `archives.json` (with plain-text archives disabled to conserve storage) for compliance auditing and incident forensics.
-
----
-
-## Tech Stack & Lab Environment
-
-| Component | Role | Specification / Version |
+| Komponen | Spesifikasi / Peran | Detail Teknis |
 | :--- | :--- | :--- |
-| **Wazuh SIEM Server** | Manager, Indexer & Dashboard | Ubuntu Server (All-in-One Deployment) |
-| **Target Web Server** | Monitored Production Asset | Ubuntu Server + Nginx / Apache + Wazuh Agent |
-| **Antivirus Engine** | Automated Malware & Web Shell Scan | ClamAV (`clamd` / `clamscan` integration) |
-| **Telemetry & Parsing** | Endpoint Monitoring & Log Format | `inotify` (FIM), CIS Policies (SCA), JSON Logging |
+| **SIEM & XDR Server** | Wazuh Manager, Indexer & Dashboard (`v5.0.0`) | Mengelola *stateful inventory*, korelasi deteksi, dan pencarian forensik ECS. |
+| **Monitored Endpoint** | `Ubuntu-Server-01` (Ubuntu 26.04.1 LTS) | Menjalankan `wazuh-agent v5.0.0`, Nginx Web Server, `auditd`, UFW, dan ClamAV daemon. |
+| **Log & Event Pipeline** | `wazuh-events-v5*` & `wazuh-states-*` | Pemisahan *data stream* antara telemetri aktivitas sistem dan temuan kerentanan/SCA. |
 
 ---
 
-## Project Modules & Documentation
+## 📂 Lab Modules & Documentation
 
-Detailed step-by-step configurations, tuning notes, and verification evidence are organized into modular guides:
-
-* **[Module 01: System Hardening (SCA) & Vulnerability Detection](docs/01-hardening-sca-vuln.md)**
-  * *Focus:* CIS Benchmark remediation, baseline score improvement, and CVE prioritization.
-* **[Module 02: Real-Time FIM & ClamAV Malware Defense](docs/02-fim-clamav-defense.md)**
-  * *Focus:* Monitoring `/var/www` directories, automated malware scanning on uploads, and alert verification.
-* **[Module 03: Log Retention & Wazuh Archives Optimization](docs/03-log-retention-archives.md)**
-  * *Focus:* Enabling `archives.json` for raw forensic logs while disabling redundant `.log` files to save disk space.
-* **[Module 04: Custom Detection Rules & Attack Simulation](docs/04-custom-detection-rules.md)** *(Planned — v1.1)*
-  * *Focus:* Custom XML decoders/rules for web shell uploads, SQLi/brute-force attempts, and MITRE ATT&CK mapping.
-
----
-
-## Repository Structure
-
-```text
-wazuh-siem-webserver-monitoring/
-├── README.md                        # Project overview, architecture & module index
-├── CHANGELOG.md                     # Version history & feature upgrades
-├── architecture/
-│   ├── topology.drawio              # Editable Draw.io architecture source
-│   └── topology.png                 # Exported system architecture diagram
-├── configs/
-│   ├── agent-ossec.conf             # Sanitised Wazuh Agent config (FIM & logcollector)
-│   └── manager-ossec.conf           # Sanitised Wazuh Manager config (Archives, Vuln, SCA)
-├── docs/
-│   ├── 01-hardening-sca-vuln.md
-│   ├── 02-fim-clamav-defense.md
-│   └── 03-log-retention-archives.md
-└── evidence/                        # Dashboard screenshots & raw JSON log samples
+| Modul | Fokus Keamanan | Hasil Utama & Artefak |
+| :--- | :--- | :--- |
+| **[01. System Hardening & Vulnerability Management](./docs/01-hardening-sca-vuln.md)** | Security Configuration Assessment (CIS Benchmark) & CVE Inventory | Skor kepatuhan **CIS Ubuntu 26.04 LTS Benchmark** meningkat dari **49.618%** (`130 Passed`) menjadi **54.962%** (`144 Passed`) melalui remediasi SSH, UFW, `sysctl`, dan hak akses *cron*. |
+| **[02. Real-Time FIM & ClamAV Auto-Quarantine](./docs/02-fim-clamav-defense.md)** | File Integrity Monitoring (`whodata`) & Automated Malware Containment | Pelacakan siklus hidup *webshell* hingga tingkat proses (`auditd`) serta isolasi otomatis sampel EICAR ke `/var/quarantine/` menggunakan `inotifywait` + `clamdscan`. |
+| **[03. Web Attack Detection & ECS Log Triage](./docs/03-web-attack-detection.md)** | Nginx Log Monitoring,
