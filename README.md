@@ -21,8 +21,9 @@ This project implements a modular, end-to-end **Security Operations (SecOps) mon
 
 ### Data Flow & Defense Layers
 1. **Preventive Hardening & Vulnerability Management:**
-   * **Security Configuration Assessment (SCA):** Audits the Ubuntu Web Server against CIS Benchmarks to remediate insecure SSH, kernel, and service configurations prior to exposure.
-   * **Vulnerability Detector:** Continuously correlates installed system packages and web server dependencies against Wazuh's CVE feeds.
+   * **Security Configuration Assessment (SCA):** Audits `Ubuntu-Server-01` against the CIS Ubuntu Linux 26.04 LTS Benchmark v1.0.0 to remediate insecure SSH, UFW firewall, `sysctl`
+network parameters, and `cron` permissions (`49.618%` → `54.962%`)
+   * **Vulnerability Detector:** Continuously correlates installed system packages and kernel images (`syscollector`) against Wazuh CTI CVE feeds.
 2. **Real-Time Threat & Malware Detection:**
    * **File Integrity Monitoring (FIM):** Monitors critical web directories (`/var/www/html`, `/var/www/uploads`) and configuration files (`/etc/nginx` or `/etc/apache2`) in real time using `inotify`.
    * **ClamAV Integration:** Automatically triggers malware scanning on newly uploaded or modified files, forwarding infected file alerts directly to the Wazuh Manager.
