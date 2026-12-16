@@ -11,7 +11,7 @@
 Public-facing web servers are prime targets for multi-layered attacks—ranging from OS/service misconfigurations and unpatched package vulnerabilities to HTTP injection attacks (SQLi, Path Traversal), unauthorized file modifications (web defacement), and malicious file uploads (web shells). Without centralized visibility, kernel-level file auditing, and automated containment mechanisms, security teams face high alert blind spots, slow incident response, and fragmented forensic telemetry.
 
 **Solution:**
-This project implements a modular, end-to-end **Security Operations (SecOps) monitoring and hardening architecture** for a production-style Linux Web Server (`Ubuntu-Server-01` running Ubuntu 26.04.1 LTS and Nginx) using **Wazuh v5.0.0 SIEM**. Built for iterative releases, the core deployment (`v1.0`) combines automated compliance auditing (CIS Benchmark SCA), continuous CVE vulnerability correlation, kernel-audited File Integrity Monitoring (`whodata`) paired with automated ClamAV quarantine (`inotifywait` + `clamdscan`), and Nginx attack log triage indexed under the **Elastic Common Schema (ECS)**.
+This project implements a modular, end-to-end **Security Operations (SecOps) monitoring and hardening architecture** for a production-style Linux Web Server (`Ubuntu-Server-01` running Ubuntu 26.04.1 LTS and Nginx) using **Wazuh v5.0.0 SIEM**. Built for iterative releases, the core deployment (`v1.0`) combines automated compliance auditing (CIS Benchmark SCA), continuous CVE vulnerability correlation, kernel-audited File Integrity Monitoring (`whodata`) paired with automated ClamAV quarantine (`inotifywait` + `clamdscan`), and Nginx attack log triage indexed under the **Wazuh Common Schema (WCS)**.
 
 ---
 
@@ -25,11 +25,11 @@ This project implements a modular, end-to-end **Security Operations (SecOps) mon
 network parameters, and `cron` permissions (`49.618%` → `54.962%`)
    * **Vulnerability Detector:** Continuously correlates installed system packages and kernel images (`syscollector`) against Wazuh CTI CVE feeds.
 2. **Real-Time Threat & Malware Detection:**
-   * **File Integrity Monitoring (FIM):** Monitors critical web directories (`/var/www/html`, `/var/www/uploads`) and configuration files (`/etc/nginx` or `/etc/apache2`) in real time using `inotify`.
-   * **ClamAV Integration:** Automatically triggers malware scanning on newly uploaded or modified files, forwarding infected file alerts directly to the Wazuh Manager.
+   * **File Integrity Monitoring (FIM `whodata`):** Monitors `/var/www/html` in real time using Linux `auditd`, capturing full process lineage, user attribution, and cryptographic hashes (`MD5`/`SHA1`/`SHA256`).
+   * **ClamAV Integration:** ClamAV Auto-Quarantine Daemon:** Automatically scans newly created or modified files via `inotifywait` and isolates detected threats using `clamdscan --move=/var/quarantine`.
 3. **Centralized Telemetry & Forensic Retention:**
-   * **Encrypted Log Ingestion:** Wazuh Agent forwards FIM, ClamAV, SCA, and web/system logs over encrypted TCP (Port 1514).
-   * **Wazuh Archives (JSON-Only):** Configured to retain all raw non-alert events in `archives.json` (with plain-text archives disabled to conserve storage) for compliance auditing and incident forensics.
+   * **Nginx Log Monitoring:** Ingests `/var/log/nginx/access.log` and `error.log` to detect HTTP attack vectors (SQL Injection and Path Traversal).
+   * **Wazuh Common Schema (WCS) Indices:** Replaces legacy v4.x flat files (`archives.json`) with structured OpenSearch data streams (`wazuh-events-v5*` and `wazuh-states-*`) for rapid SOC triage and forensic investigation.
 
 ---
 
@@ -53,7 +53,7 @@ Detailed step-by-step configurations, tuning notes, and verification evidence ar
 - **[Module 02: Real-Time FIM (`whodata`) & ClamAV Auto-Quarantine](docs/02-fim-clamav-defense.md)**
   - *Focus:* Kernel-audited file lifecycle monitoring on `/var/www/html`, automated malware isolation to `/var/quarantine`, and process-tree forensics.
 - **[Module 03: Web Attack Detection & ECS Log Triage](docs/03-web-attack-detection.md)**
-  - *Focus:* Nginx log ingestion, SQL Injection & Path Traversal attack simulation, and SOC L1 triage using Wazuh v5.0.0 ECS indices.
+  - *Focus:* Nginx log ingestion, SQL Injection & Path Traversal attack simulation, and SOC L1 triage using Wazuh v5.0.0 WCS indices.
 - **[Module 04: Automated Active Response & Threat Intel Enrichment](docs/04-future-roadmap-soar.md)** *(Planned — v1.1)*
   - *Focus:* Automated IP blocking (`firewall-drop`), high-confidence FIM monitoring on `/var/quarantine`, VirusTotal hash enrichment, and advanced CIS hardening (`AppArmor` & `AIDE`).
 
