@@ -47,14 +47,14 @@ This project implements a modular, end-to-end **Security Operations (SecOps) mon
 
 Detailed step-by-step configurations, tuning notes, and verification evidence are organized into modular guides:
 
-* **[Module 01: System Hardening (SCA) & Vulnerability Detection](docs/01-hardening-sca-vuln.md)**
-  * *Focus:* CIS Benchmark remediation, baseline score improvement, and CVE prioritization.
-* **[Module 02: Real-Time FIM & ClamAV Malware Defense](docs/02-fim-clamav-defense.md)**
-  * *Focus:* Monitoring `/var/www` directories, automated malware scanning on uploads, and alert verification.
-* **[Module 03: Log Retention & Wazuh Archives Optimization](docs/03-log-retention-archives.md)**
-  * *Focus:* Enabling `archives.json` for raw forensic logs while disabling redundant `.log` files to save disk space.
-* **[Module 04: Custom Detection Rules & Attack Simulation](docs/04-custom-detection-rules.md)** *(Planned — v1.1)*
-  * *Focus:* Custom XML decoders/rules for web shell uploads, SQLi/brute-force attempts, and MITRE ATT&CK mapping.
+- **[Module 01: System Hardening (SCA) & Vulnerability Detection](docs/01-hardening-sca-vuln.md)**
+  - *Focus:* CIS Benchmark remediation, baseline score improvement (`49.618%` to `54.962%`), and CVE prioritization.
+- **[Module 02: Real-Time FIM (`whodata`) & ClamAV Auto-Quarantine](docs/02-fim-clamav-defense.md)**
+  - *Focus:* Kernel-audited file lifecycle monitoring on `/var/www/html`, automated malware isolation to `/var/quarantine`, and process-tree forensics.
+- **[Module 03: Web Attack Detection & ECS Log Triage](docs/03-web-attack-detection.md)**
+  - *Focus:* Nginx log ingestion, SQL Injection & Path Traversal attack simulation, and SOC L1 triage using Wazuh v5.0.0 ECS indices.
+- **[Module 04: Automated Active Response & Threat Intel Enrichment](docs/04-future-roadmap-soar.md)** *(Planned — v1.1)*
+  - *Focus:* Automated IP blocking (`firewall-drop`), high-confidence FIM monitoring on `/var/quarantine`, VirusTotal hash enrichment, and advanced CIS hardening (`AppArmor` & `AIDE`).
 
 ---
 
