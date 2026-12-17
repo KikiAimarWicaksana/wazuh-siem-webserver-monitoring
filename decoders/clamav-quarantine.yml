@@ -1,0 +1,28 @@
+---
+id: "30087d30-f374-479a-8cd9-6d520ecd94c1"
+name: "decoder/clamav-quarantine/0"
+enabled: true
+metadata:
+  title: "Custom ClamAV Auto-Quarantine Decoder"
+  author: "Aimar"
+  description: "Decodes custom ClamAV quarantine logs and maps them to WCS fields."
+  supports: []
+  date: "2026-12-17T04:25:04Z"
+  modified: "2026-12-17T04:25:04Z"
+check:
+- event.original: "contains(CLAMAV_QUARANTINE)"
+parse|event.original:
+- "<@timestamp/%Y-%m-%d %H:%M:%S%z> CLAMAV_QUARANTINE action=<event.action> src=<file.path>\
+  \ dst=<file.target_path> threat=<threat.indicator.name>"
+normalize:
+- map:
+  - event.category:
+    - "malware"
+    - "file"
+  - event.type:
+    - "indicator"
+    - "change"
+  - observer.product: "ClamAV"
+  - observer.type: "antivirus"
+  - _file_parsed: "parse_file($file.target_path)"
+  - file.directory: "$_file_parsed.path"
