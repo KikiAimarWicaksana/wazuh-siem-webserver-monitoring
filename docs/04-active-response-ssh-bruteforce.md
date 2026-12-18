@@ -32,7 +32,7 @@ Modul ini mendokumentasikan implementasi **Active Response** otomatis di **Wazuh
 - **Schedule**: `Every 1 minute`
 - **Query (`ssh-failed-login`)**: `event.action` `is` `authentication-failure`
 
-![Konfigurasi Query Monitor](../assets/04-01-monitor-query-config.png)
+![Konfigurasi Query Monitor](/evidence/04-01-monitor-query-config.png)
 
 ### 2. Trigger (`ssh-bruteforce-detected`) & Action (`auto-ban-ssh-bruteforce`)
 
