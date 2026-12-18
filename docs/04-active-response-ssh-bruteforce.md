@@ -46,7 +46,7 @@ Modul ini mendokumentasikan implementasi **Active Response** otomatis di **Wazuh
 
 > *Catatan:* Pengujian awal menggunakan mode `stateful` dengan `stateful_timeout: 180` detik (3 menit), kemudian diubah ke `stateless` agar blokir IP penyerang bertahan permanen.
 
-![Konfigurasi Trigger dan Active Response Stateless](../assets/04-02-trigger-active-response-stateless.png)
+![Konfigurasi Trigger dan Active Response Stateless](/evidence/04-02-trigger-active-response-stateless.png)
 
 ## Verifikasi
 
@@ -54,7 +54,7 @@ Modul ini mendokumentasikan implementasi **Active Response** otomatis di **Wazuh
 
 Pada halaman **Alerting → Monitors → `monitor-ssh-bruteforce`**, grafik **History** berubah menjadi merah (**Triggered**) dan daftar **Alerts** menampilkan status **Active**.
 
-![History dan Daftar Alert Triggered](../assets/04-03-wazuh-alerts-triggered.png)
+![History dan Daftar Alert Triggered](/evidence/04-03-wazuh-alerts-triggered.png)
 
 ### 2. Antrean di `wazuh-active-responses*`
 
@@ -72,7 +72,9 @@ sudo tail -n 20 /var/ossec/logs/active-responses.log
 sudo iptables -L INPUT -n -v --line-numbers
 ```
 
-Baris `DROP` untuk IP penyerang (`192.168.53.131`) terpasang di urutan paling atas, sebelum aturan `ufw`.
+Baris `DROP` untuk IP penyerang (`192.168.53.131`) terpasang di urutan paling atas, sebelum aturan `ufw`:
+
+![Aturan DROP iptables untuk IP penyerang](/evidence/04-04-iptables-drop-rule.png)
 
 ### 5. Uji Koneksi dari Attacker (Kali)
 
