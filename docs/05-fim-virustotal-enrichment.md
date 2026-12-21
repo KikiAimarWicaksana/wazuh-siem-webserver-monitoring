@@ -50,7 +50,7 @@ Configured as a **Per query monitor** using the **Extraction query editor** (ins
 - **Index:** `wazuh-states-fim-files*`
 - **Schedule:** Every 1 minute
 
-![monitor-fim-virustotal alerting monitor overview](evidence/05-alerting-monitor-fim-virustotal.png)
+![monitor-fim-virustotal alerting monitor overview](/evidence/05-alerting-monitor-fim-virustotal.png)
 
 *Figure 2. Monitor `monitor-fim-virustotal` (Per query monitor, Extraction Query, enabled).*
 
@@ -138,7 +138,7 @@ After the monitor triggered and `app.py` pushed the enriched document to `wazuh-
 - `virustotal.malicious`: `65`
 - `virustotal.permalink`: `https://www.virustotal.com/gui/file/275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f`
 
-![Discover view of the malicious EICAR enrichment document](evidence/05-discover-virustotal-enrichment-malicious.png)
+![Discover view of the malicious EICAR enrichment document](/evidence/05-discover-virustotal-enrichment-malicious.png)
 
 *Figure 3. Enriched EICAR document in `wazuh-virustotal-enrichment` as seen in Explore → Discover.*
 
