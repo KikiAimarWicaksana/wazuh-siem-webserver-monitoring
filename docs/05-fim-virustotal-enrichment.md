@@ -39,7 +39,7 @@ Configured in **Alerting → Notifications → Channels** to forward triggered F
 - **URL:** `http://127.0.0.1:5000/webhook/virustotal`
 - **Headers:** `Content-Type: application/json`
 
-![virustotal-webhook notification channel configuration](evidence/05-virustotal-webhook-channel.png)
+![virustotal-webhook notification channel configuration](/evidence/05-virustotal-webhook-channel.png)
 
 *Figure 1. Notification channel `virustotal-webhook` (Custom webhook, POST to `127.0.0.1:5000/webhook/virustotal`).*
 
