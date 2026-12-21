@@ -54,7 +54,7 @@ Detailed step-by-step configurations, tuning notes, and verification evidence ar
   - *Focus:* Kernel-audited file lifecycle monitoring on `/var/www/html`, automated malware isolation to `/var/quarantine`, and process-tree forensics.
 - **[Module 03: Web Attack Detection & ECS Log Triage](docs/03-log-retention-archives.md)**
   - *Focus:* Nginx log ingestion, SQL Injection & Path Traversal attack simulation, and SOC L1 triage using Wazuh v5.0.0 WCS indices.
-- **[Module 04: Automated Active Response & Threat Intel Enrichment](docs/04-active-respone-ssh-bruteforce.md)** *(Planned — v1.1)*
+- **[Module 04: Automated Active Response & Threat Intel Enrichment](docs/04-active-response-ssh-bruteforce.md)** *(Planned — v1.1)*
   - *Focus:* Automated IP blocking (`firewall-drop`), high-confidence FIM monitoring on `/var/quarantine`, VirusTotal hash enrichment, and advanced CIS hardening (`AppArmor` & `AIDE`).
 
 ---
