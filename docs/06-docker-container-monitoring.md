@@ -5,7 +5,7 @@ Modul ini mendemonstrasikan cara memantau **web server (`nginx:alpine`) yang ber
 Dengan menggabungkan modul **`docker-listener`** di sisi host dan **Docker volume bind mount** untuk log container, satu Wazuh Agent di host Docker sudah dapat memantau baik aktivitas Docker Engine maupun trafik aplikasi web secara langsung.
 
 ## Arsitektur Sistem
-![Konfigurasi docker-listener pada ossec.conf](/evidence/06-docker-listener-ossec-config.png)
+![Konfigurasi docker-listener pada ossec.conf](/evidence/06-docker-container-monitoring.png)
 
 > **Mengapa Wazuh Agent tetap dipasang di Host?**
 >
