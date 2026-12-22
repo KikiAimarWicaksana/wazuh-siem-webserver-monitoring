@@ -5,39 +5,7 @@ Modul ini mendemonstrasikan cara memantau **web server (`nginx:alpine`) yang ber
 Dengan menggabungkan modul **`docker-listener`** di sisi host dan **Docker volume bind mount** untuk log container, satu Wazuh Agent di host Docker sudah dapat memantau baik aktivitas Docker Engine maupun trafik aplikasi web secara langsung.
 
 ## Arsitektur Sistem
-
-```text
-[ Kali Linux (VM Penyerang) ]
-  IP: 192.168.53.131
-        │
-        │  HTTP Request / Payload SQLi (Port 8080)
-        ▼
-[ Ubuntu-Server-01 (Docker Host / Wazuh Agent v5.0.0) ]
-  IP: 192.168.53.138
-  ├── Container Docker: web-docker (nginx:alpine)
-  │     └── /var/log/nginx/access.log  ──(bind mount)──┐
-  │     └── /var/log/nginx/error.log   ──(bind mount)──┤
-  │                                                    ▼
-  ├── Path Log Host: /var/log/nginx-container/{access,error}.log
-  ├── Docker Socket: /var/run/docker.sock
-  └── Wazuh Agent (`ossec.conf`)
-        ├── <wodle name="docker-listener">  (Event Docker Engine)
-        └── <localfile> (format apache)     (Log Web Container)
-        │
-        │  Wazuh Protocol (TLS)
-        ▼
-[ Wazuh Manager v5.0.0 ]
-  └── Wazuh Engine (Normalisasi WCS: `decoder/apache-access/0`)
-        │
-        │  Indexer Connector (Direct HTTPS/REST API, Port 9200)
-        ▼
-[ Wazuh Indexer ]
-  ├── .ds-wazuh-events-v5-applications-000001
-  └── .ds-wazuh-findings-v5-applications-000001
-        │
-        ▼
-[ Wazuh Dashboard (Explore → Discover) ]
-```
+![Konfigurasi docker-listener pada ossec.conf](/evidence/06-docker-listener-ossec-config.png)
 
 > **Mengapa Wazuh Agent tetap dipasang di Host?**
 >
