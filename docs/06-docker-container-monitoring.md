@@ -83,7 +83,7 @@ sudo grep -i docker /var/ossec/logs/ossec.log
 ```
 
 ### Bukti: Konfigurasi `docker-listener`
-![Konfigurasi docker-listener](evidence/06-docker-listener-ossec-config.png)
+![Konfigurasi docker-listener](/evidence/06-docker-listener-ossec-config.png)
 
 ## 3. Menjalankan Container Nginx dengan Bind Mount Log
 
@@ -117,7 +117,7 @@ tail -n 5 /var/log/nginx-container/access.log
 ```
 
 ### Bukti: Status Container & Access Log di Host
-![Status docker ps dan access log host](evidence/06-docker-ps-and-access-log-host.png)
+![Status docker ps dan access log host](/evidence/06-docker-ps-and-access-log-host.png)
 
 ## 4. Monitoring Log Container di `ossec.conf`
 
@@ -167,7 +167,7 @@ curl "http://192.168.53.138:8080/../../../../etc/passwd"
 ```
 
 ### Bukti: Simulasi SQLi dari Kali Linux
-![Simulasi SQLi Kali Linux](evidence/06-kali-sqli-curl-simulation.png)
+![Simulasi SQLi Kali Linux](/evidence/06-kali-sqli-curl-simulation.png)
 
 ## 6. Deteksi & Analisis di Wazuh v5.0.0 Dashboard
 
@@ -190,10 +190,10 @@ Buka **Wazuh Dashboard → Explore → Discover**, lalu pilih index pattern **`w
 | **Request HTTP** | `GET /?id=1'%20OR%20'1'='1 HTTP/1.1` → `200 OK` |
 
 ### Bukti: Tabel Event di Wazuh Discover
-![Tabel Event di Wazuh Discover](evidence/06-wazuh-discover-sqli-event-table.png)
+![Tabel Event di Wazuh Discover](/evidence/06-wazuh-discover-sqli-event-table.png)
 
 ### Bukti: Detail Sigma Rule & Pemetaan MITRE ATT&CK
-![Detail Sigma Rule dan MITRE](evidence/06-wazuh-discover-sqli-rule-details.png)
+![Detail Sigma Rule dan MITRE](/evidence/06-wazuh-discover-sqli-rule-details.png)
 
 ## Poin Penting
 
